@@ -37,10 +37,10 @@ const MICRO_CHIPS = [
 ];
 
 const MENU_ITEMS = [
-  { label: "Features", num: "01", href: "#about" },
-  { label: "Analytics", num: "02", href: "#analytics" },
-  { label: "Practice", num: "03", href: "#stats" },
-  { label: "Dashboard", num: "04", href: "/dashboard" },
+  { label: "Product", num: "01", href: "#about" },
+  { label: "Automation", num: "02", href: "#analytics" },
+  { label: "Pricing", num: "03", href: "#stats" },
+  { label: "Customers", num: "04", href: "/dashboard" },
 ];
 
 export default function HeroSection() {
@@ -65,7 +65,6 @@ export default function HeroSection() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Close dropdown on outside click or Escape
   useEffect(() => {
     if (!menuOpen) return;
     const handleOutside = (e) => {
@@ -181,12 +180,10 @@ export default function HeroSection() {
         }
       }
 
-      // Drive WebGL hand (texture frame scrub + subtle wrapper shift/tilt)
       if (handRef.current) {
         handRef.current.update(handX, handY, reducedMotion);
       }
 
-      // Drive 3D Analytics Cards using smoothed viewport client coords
       if (cardsRef.current) {
         const smoothClientX = (curPx + 0.5) * (window.innerWidth || 1432);
         const smoothClientY = (curPy + 0.5) * (window.innerHeight || 860);
@@ -206,8 +203,8 @@ export default function HeroSection() {
   }, [reducedMotion]);
 
   return (
-    <section ref={heroRef} className="el-hero" aria-label="ExamLens Hero">
-      {/* Layer 1: Circuit Wire Layer (depth -0.35) */}
+    <section ref={heroRef} className="el-hero" aria-label="ostrel. Hero">
+      {/* Layer 1: Wire Layer (depth -0.35) */}
       <div ref={wireRef} className="el-wire-layer" aria-hidden="true">
         <svg
           className="el-wire-svg"
@@ -241,7 +238,7 @@ export default function HeroSection() {
         </svg>
       </div>
 
-      {/* Layer 2: Micro-Chip Layer (depth 0.7) */}
+      {/* Layer 2: Chip Layer (depth 0.7) */}
       <div ref={chipsRef} className="el-chips-layer" aria-hidden="true">
         {MICRO_CHIPS.map((chip, idx) => (
           <div
@@ -268,12 +265,12 @@ export default function HeroSection() {
         ))}
       </div>
 
-      {/* Layer 3: 3D Asterisk Node (depth 1.9) */}
+      {/* Layer 3: Asterisk Node (depth 1.9) */}
       <div ref={asteriskRef} className="el-asterisk-node" aria-hidden="true">
         <FivePetalAsterisk className="el-asterisk-node-icon" color="#1b1613" />
       </div>
 
-      {/* Layer 4: Top Navigation */}
+      {/* Layer 4: Navigation */}
       <header className="el-nav">
         <div ref={navWrapRef} className="el-nav-left-wrap">
           <div className="el-nav-left">
@@ -284,7 +281,7 @@ export default function HeroSection() {
                   color="#ffffff"
                 />
               </span>
-              <span className="el-brand-wordmark">examlens.</span>
+              <span className="el-brand-wordmark">ostrel.</span>
             </Link>
 
             <button
@@ -301,7 +298,7 @@ export default function HeroSection() {
 
           <nav
             className={`el-dropdown ${menuOpen ? "is-open" : ""}`}
-            aria-label="Hero quick links"
+            aria-label="Primary menu"
           >
             {MENU_ITEMS.map((item) => (
               <Link
@@ -331,11 +328,11 @@ export default function HeroSection() {
       <div className="el-headline-wrap">
         <div ref={headlineRef} className="el-headline-inner">
           <div className="el-powered-by">
-            <span>Powered by</span>
+            <span>Backed by</span>
             <span className="el-orange-tile" aria-hidden="true">
-              A
+              F
             </span>
-            <span>Gemini AI</span>
+            <span>Fernhollow</span>
           </div>
 
           <h1 className="el-h1">
@@ -350,22 +347,22 @@ export default function HeroSection() {
                   className="el-word-slide el-h1-taupe"
                   style={{ "--wdelay": "0.08s" }}
                 >
-                  Exam
+                  Financial
                 </span>
               </span>
             </span>
             <span className="el-h1-line">
               <span className="el-word-mask">
                 <span className="el-word-slide" style={{ "--wdelay": "0.16s" }}>
-                  Preparation
+                  Management
                 </span>
               </span>
             </span>
           </h1>
 
           <p className="el-subcopy">
-            Turn past university exam papers into high-yield topic analytics and
-            targeted AI practice quizzes.
+            Gain complete and confident control over each of your valuable assets
+            with ease.
           </p>
 
           <div className="el-cta-row">
@@ -379,29 +376,29 @@ export default function HeroSection() {
               href="/dashboard"
               className="el-btn-square el-btn-cta el-btn-white"
             >
-              Open dashboard
+              Request demo
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Layer 6: 3D Interactive WebGL Hand */}
+      {/* Layer 6: The Hand (3D WebGL Centrepiece with CORS Fallback) */}
       <WebGLHand ref={handRef} reducedMotion={reducedMotion} />
 
       {/* Layer 7: Info Block (bottom-left, depth 0.45) */}
       <div ref={infoRef} className="el-info-block">
         <span className="el-info-tag el-mono">✻ /Info/</span>
         <p className="el-info-para">
-          ExamLens helps university students decode past papers, uncover
-          high-weightage{" "}
+          Ostrel helps finance managers automate manual work, gain real-time
+          visibility into financial{" "}
           <span className="el-info-dimmed">
-            syllabus topics, and master weak areas with intelligent AI-generated
-            quizzes.
+            performance, and make faster, data-driven decisions with intelligent
+            AI-powered automation.
           </span>
         </p>
       </div>
 
-      {/* Layer 8: 3D Analytics Cards (bottom-right, z-index above hand) */}
+      {/* Layer 8: Finance Cards (bottom-right, z-index above hand) */}
       <HeroAnalyticsCards ref={cardsRef} />
     </section>
   );

@@ -4,33 +4,33 @@ import React, { forwardRef, useImperativeHandle, useRef } from "react";
 
 const CARDS = [
   {
-    id: "topic-weightage",
-    title: "Topic Weightage",
-    subtitle: "Spring 2024 - 2025",
-    kpi: "77.8%",
-    percent: 77.8,
-    badge: "+14.2%",
-    deltaLabel: "high-yield focus",
-    legendHeading: "Top syllabus topics",
+    id: "total-expenses",
+    title: "Total Expenses",
+    subtitle: "Feb 01, 2025 - Feb 05, 2025",
+    kpi: "$ 678.23",
+    percent: 76,
+    badge: "10.5%",
+    deltaLabel: "from last month",
+    legendHeading: "All categories",
     items: [
-      { label: "Vector Calculus", value: "7 Qs", color: "#efe6d8" },
-      { label: "Multiple Integrals", value: "1 Q", color: "#b98a55" },
-      { label: "Fourier Series", value: "1 Q", color: "#8d8784" },
+      { label: "Dining & Drinks", value: "$603.19", color: "#efe6d8" },
+      { label: "Charity & Donations", value: "$44.70", color: "#b98a55" },
+      { label: "Uncategorized", value: "$30.00", color: "#8d8784" },
     ],
   },
   {
-    id: "quiz-mastery",
-    title: "Quiz Mastery",
-    subtitle: "Spring 2024 - 2025",
-    kpi: "86.5%",
-    percent: 86.5,
-    badge: "+9.5%",
-    deltaLabel: "from last attempt",
-    legendHeading: "Topic breakdown",
+    id: "total-income",
+    title: "Total Income",
+    subtitle: "Feb 01, 2025 - Feb 05, 2025",
+    kpi: "$ 15,000.00",
+    percent: 68,
+    badge: "9.5%",
+    deltaLabel: "from last month",
+    legendHeading: "All categories",
     items: [
-      { label: "CPU Scheduling", value: "92%", color: "#efe6d8" },
-      { label: "Deadlocks", value: "84%", color: "#b98a55" },
-      { label: "Virtual Memory", value: "78%", color: "#8d8784" },
+      { label: "Salary & Wages", value: "$7,000.00", color: "#efe6d8" },
+      { label: "Freelance Income", value: "$7,300.00", color: "#b98a55" },
+      { label: "Uncategorized", value: "$700.00", color: "#8d8784" },
     ],
   },
 ];
@@ -177,7 +177,7 @@ const HeroAnalyticsCards = forwardRef(function HeroAnalyticsCards(_, ref) {
                   <div className="el-card-sub">{card.subtitle}</div>
                 </div>
               </div>
-              <span className="el-card-pill">All &#x2304;</span>
+              <span className="el-card-pill">Total &#x2304;</span>
             </div>
 
             {/* Card Body */}

@@ -1,20 +1,19 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import FivePetalAsterisk from "@/components/landing/FivePetalAsterisk";
 
-const BEFORE_TILES = ["ExamLens"];
+const BEFORE_TILES = ["Ostrel"];
 const AFTER_TILES =
-  "helps students eliminate guesswork, gain real-time visibility into exam topic patterns, and achieve higher scores through intelligent AI practice.".split(
+  "helps finance managers eliminate manual work, gain real-time visibility into financial performance, and make faster, data-driven decisions through intelligent AI automation.".split(
     " "
   );
 const TOTAL_WORDS = BEFORE_TILES.length + AFTER_TILES.length;
 
 const STATS = [
-  { target: 500, suffix: "+", label: "Past Papers Indexed" },
-  { target: 85, suffix: "%", label: "Faster Topic Discovery" },
-  { target: 10, suffix: "K+", label: "AI Questions Generated" },
+  { prefix: "", target: 500, suffix: "+", label: "Companies Optimizing" },
+  { prefix: "", target: 80, suffix: "%", label: "Faster Financial Reporting" },
+  { prefix: "$", target: 20, suffix: "B+", label: "Financial Data Processed" },
 ];
 
 function clamp(val, min, max) {
@@ -49,7 +48,7 @@ export default function AboutSection() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Scroll-linked word reveal: paragraph top travels from 95vh across 75vh
+  // Scroll-linked word colour reveal from #8b7b75 to #efe6d8 over 95vh to 20vh
   useEffect(() => {
     if (reducedMotion) {
       setLitCount(TOTAL_WORDS);
@@ -65,8 +64,8 @@ export default function AboutSection() {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 860;
       const startTop = vh * 0.95;
-      const travelDistance = vh * 0.75;
-      const progress = clamp((startTop - rect.top) / travelDistance, 0, 1);
+      const endTop = vh * 0.2;
+      const progress = clamp((startTop - rect.top) / (startTop - endTop), 0, 1);
       const count = Math.round(progress * TOTAL_WORDS);
       setLitCount((prev) => (prev === count ? prev : count));
     };
@@ -171,14 +170,14 @@ export default function AboutSection() {
   }, [reducedMotion]);
 
   return (
-    <section id="about" className="el-about" aria-label="About ExamLens">
-      {/* ABOUT EXAMLENS Pill */}
+    <section id="about" className="el-about" aria-label="About us">
+      {/* ABOUT US Pill */}
       <div className="el-about-pill">
         <FivePetalAsterisk
           style={{ width: "calc(1.25 * var(--u))", height: "calc(1.25 * var(--u))" }}
           color="#efe6d8"
         />
-        <span>ABOUT EXAMLENS</span>
+        <span>ABOUT US</span>
       </div>
 
       {/* Scroll-Driven Statement with Overlapping 3-Tile Icon */}
@@ -194,7 +193,7 @@ export default function AboutSection() {
         <span
           className="el-trio-tiles"
           aria-hidden="true"
-          title="ExamLens AI Engine"
+          title="ostrel."
         >
           <span className="el-trio-tile el-trio-tile-1">
             <FivePetalAsterisk
@@ -236,6 +235,7 @@ export default function AboutSection() {
         {STATS.map((stat, idx) => (
           <div key={stat.label} className="el-stat-col">
             <div className="el-stat-num">
+              {stat.prefix}
               {statValues[idx]}
               {stat.suffix}
             </div>
@@ -245,32 +245,10 @@ export default function AboutSection() {
       </div>
 
       {/* Full-Width Metallic Bronze Panel */}
-      <footer ref={bronzeRef} className="el-bronze-panel">
-        <div ref={streakRef} className="el-bronze-streak" aria-hidden="true" />
-        <div className="el-bronze-vignette" aria-hidden="true" />
-
-        <div className="el-bronze-footer">
-          <div className="el-bronze-brand">
-            <FivePetalAsterisk
-              style={{ width: "calc(1.6 * var(--u))", height: "calc(1.6 * var(--u))" }}
-              color="#efe6d8"
-            />
-            <span>examlens.</span>
-          </div>
-
-          <div className="el-bronze-links">
-            <Link href="/login" className="el-bronze-link">
-              Log in
-            </Link>
-            <Link href="/register" className="el-bronze-link">
-              Sign up
-            </Link>
-            <Link href="/dashboard" className="el-bronze-link">
-              Dashboard
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <div ref={bronzeRef} className="el-bronze-panel" aria-hidden="true">
+        <div ref={streakRef} className="el-bronze-streak" />
+        <div className="el-bronze-vignette" />
+      </div>
     </section>
   );
 }
