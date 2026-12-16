@@ -117,8 +117,10 @@ export default function HeroSection() {
       pointerInside = false;
     };
 
-    heroEl.addEventListener("pointermove", onPointerMove, { passive: true });
-    heroEl.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onPointerLeave, {
+      passive: true,
+    });
 
     const setParallax = (el, depth, px, py) => {
       if (!el) return;
@@ -198,8 +200,8 @@ export default function HeroSection() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      heroEl.removeEventListener("pointermove", onPointerMove);
-      heroEl.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("pointermove", onPointerMove);
+      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
     };
   }, [reducedMotion]);
 

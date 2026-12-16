@@ -467,6 +467,29 @@
   object-fit: contain;
 }
 
+.examlens-hero-root .el-hand-hidden-video {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0.001;
+  pointer-events: none;
+  left: -9999px;
+  top: -9999px;
+}
+
+.examlens-hero-root .el-hand-fallback-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06) saturate(0.95);
+  -webkit-mask-image: radial-gradient(ellipse 72% 82% at 50% 52%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 82% at 50% 52%, #000 58%, transparent 100%);
+}
+
 /* Layer 7: Info Block (bottom-left) */
 .examlens-hero-root .el-info-block {
   position: absolute;
