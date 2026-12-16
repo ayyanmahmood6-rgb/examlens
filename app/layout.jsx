@@ -1,4 +1,9 @@
-import { Inter, Spline_Sans_Mono } from "next/font/google";
+import {
+  Inter,
+  Spline_Sans_Mono,
+  Inter_Tight,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,6 +19,20 @@ const splineSansMono = Spline_Sans_Mono({
   display: "swap",
 });
 
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-inter-tight",
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  weight: ["400", "500"],
+  display: "swap",
+});
+
 export const metadata = {
   title: "ExamLens — AI Past-Paper Analyzer & Exam Prep",
   description:
@@ -22,7 +41,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${splineSansMono.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${splineSansMono.variable} ${interTight.variable} ${jetBrainsMono.variable}`}
+    >
       <body className="min-h-screen bg-[#F8FAFC] font-sans text-[#0F172A] antialiased">
         {children}
       </body>
