@@ -5,18 +5,23 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowRight, Loader2 } from "lucide-react";
 import ExamLensLogo from "@/components/ExamLensLogo";
+import GoogleSignInButton, {
+  getGoogleAuthErrorMessage,
+} from "@/components/GoogleSignInButton";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const rawRedirect = searchParams.get("redirect") || "/dashboard";
-  const safeRedirect = rawRedirect.startsWith("/dashboard")
-    ? rawRedirect
-    : "/dashboard";
+  const safeRedirect =
+    rawRedirect.startsWith("/dashboard") || rawRedirect.startsWith("/admin")
+      ? rawRedirect
+      : "/dashboard";
+  const oauthErrorMsg = getGoogleAuthErrorMessage(searchParams.get("error"));
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState(oauthErrorMsg);
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(e) {
@@ -68,6 +73,19 @@ function LoginForm() {
           <span>{error}</span>
         </div>
       )}
+
+      <GoogleSignInButton from="login" />
+
+      <div className="relative my-5">
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full border-t border-[#E2E8F0]" />
+        </div>
+        <div className="relative flex justify-center text-xs">
+          <span className="bg-white px-3 font-medium text-[#64748B]">
+            or continue with email
+          </span>
+        </div>
+      </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>

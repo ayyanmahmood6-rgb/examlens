@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import EmptyState from "@/components/EmptyState";
+import MathText from "@/components/MathText";
 
 function formatDate(iso) {
   if (!iso) return "—";
@@ -295,9 +296,9 @@ export default function HistoryPage() {
                               {q.score}/{q.maxScore}
                             </span>
                           </div>
-                          <p className="text-sm font-semibold text-[#0F172A]">
-                            {q.questionText}
-                          </p>
+                          <div className="text-sm font-semibold text-[#0F172A]">
+                            <MathText text={q.questionText} />
+                          </div>
                           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 text-xs">
                             <div className="rounded-lg bg-[#F8FAFC] p-2.5 border border-[#E2E8F0]">
                               <span className="font-semibold text-[#64748B] block mb-0.5">

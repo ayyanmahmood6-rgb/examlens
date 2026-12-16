@@ -9,9 +9,11 @@ import {
   UserCircle,
   LogOut,
   Sparkles,
+  ShieldCheck,
   X,
 } from "lucide-react";
 import ExamLensLogo from "@/components/ExamLensLogo";
+import PwaInstallButton from "@/components/PwaInstallButton";
 import { useUser } from "@/components/UserContext";
 
 const NAV_ITEMS = [
@@ -29,6 +31,7 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
   const used = user?.dailyAiCount ?? 0;
   const limit = user?.dailyAiLimit ?? 15;
   const percent = Math.min(100, Math.round((used / limit) * 100));
+  const isAdmin = user?.role === "admin";
 
   const barColor =
     used >= limit
@@ -49,7 +52,11 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
 
   function isActive(item) {
     if (item.exact) {
-      return pathname === "/dashboard" || pathname.startsWith("/dashboard/courses");
+      return (
+        pathname === "/dashboard" ||
+        pathname.startsWith("/dashboard/courses") ||
+        pathname.startsWith("/dashboard/quizzes")
+      );
     }
     return pathname.startsWith(item.href);
   }
@@ -98,10 +105,29 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
             </Link>
           );
         })}
+
+        {/* Admin Panel Link — Strictly visible ONLY for admin role */}
+        {isAdmin && (
+          <div className="pt-3 mt-3 border-t border-[#E2E8F0]">
+            <Link
+              href="/admin"
+              onClick={onClose}
+              className="flex items-center justify-between gap-2 rounded-lg border border-[#C7D2FE] bg-[#EEF2FF]/70 px-3 py-2.5 text-sm font-semibold text-[#3730A3] transition-colors hover:bg-[#E0E7FF]"
+            >
+              <span className="inline-flex items-center gap-2.5">
+                <ShieldCheck className="h-4 w-4 text-[#4F46E5] shrink-0" />
+                <span>Admin Panel</span>
+              </span>
+              <span className="rounded-full bg-[#4F46E5] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                Admin
+              </span>
+            </Link>
+          </div>
+        )}
       </nav>
 
-      {/* Bottom AI Quota & User Account */}
-      <div className="border-t border-[#E2E8F0] p-4 space-y-4">
+      {/* Bottom AI Quota, PWA Install & User Account */}
+      <div className="border-t border-[#E2E8F0] p-4 space-y-3">
         <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A]">
@@ -122,6 +148,8 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
             {used} / {limit} AI Credits Used Today
           </p>
         </div>
+
+        <PwaInstallButton variant="sidebar" />
 
         <div className="flex items-center justify-between gap-2 px-1">
           <div className="min-w-0">
@@ -149,12 +177,10 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
 
   return (
     <>
-      {/* Desktop fixed sidebar */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-64">
         {sidebarContent}
       </aside>
 
-      {/* Mobile slide-over drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
           <div

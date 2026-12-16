@@ -24,7 +24,12 @@ export async function POST(request) {
       return NextResponse.json({ error: formatZodError(parsed.error) }, { status: 400 });
     }
 
-    const { courseId, focusMode, specificTopic } = parsed.data;
+    const { courseId, focusMode } = parsed.data;
+    const rawTopic = (parsed.data.topic || parsed.data.specificTopic || "").trim();
+    const specificTopic =
+      rawTopic.toLowerCase() === "all" || rawTopic.toLowerCase() === "all topics"
+        ? ""
+        : rawTopic;
 
     await connectDB();
 
@@ -60,10 +65,11 @@ export async function POST(request) {
       .slice(0, 5)
       .map(([topic]) => topic);
 
-    // Calculate historical weak topics (< 60% accuracy) from user's QuizAttempts
+    // Calculate historical weak topics (< 60% accuracy) from graded QuizAttempts
     const attempts = await QuizAttempt.find({
       userId: user.id,
       courseId: course._id,
+      status: { $ne: "in_progress" },
     }).lean();
 
     const topicPerfMap = new Map();
@@ -83,23 +89,34 @@ export async function POST(request) {
       }
     }
 
-    // Select up to 25 context questions matching the requested mode
+    // Select up to 25 context questions matching the requested mode/topic
     let contextQuestions = [];
     if (specificTopic) {
       const lowerTarget = specificTopic.toLowerCase();
       const matching = allQuestions.filter(
-        (q) => q.topic.toLowerCase() === lowerTarget || q.topic.toLowerCase().includes(lowerTarget)
+        (q) =>
+          q.topic.toLowerCase() === lowerTarget ||
+          q.topic.toLowerCase().includes(lowerTarget)
       );
-      contextQuestions = matching.length > 0 ? matching.slice(0, 25) : allQuestions.slice(0, 25);
+      contextQuestions =
+        matching.length > 0 ? matching.slice(0, 25) : allQuestions.slice(0, 25);
     } else if (focusMode === "weak-topics" && weakTopics.length > 0) {
       const weakSet = new Set(weakTopics.map((t) => t.toLowerCase()));
-      const weakMatches = allQuestions.filter((q) => weakSet.has(q.topic.toLowerCase()));
-      const remaining = allQuestions.filter((q) => !weakSet.has(q.topic.toLowerCase()));
+      const weakMatches = allQuestions.filter((q) =>
+        weakSet.has(q.topic.toLowerCase())
+      );
+      const remaining = allQuestions.filter(
+        (q) => !weakSet.has(q.topic.toLowerCase())
+      );
       contextQuestions = [...weakMatches, ...remaining].slice(0, 25);
     } else if (focusMode === "high-yield") {
       const highYieldSet = new Set(highYieldTopics.map((t) => t.toLowerCase()));
-      const highMatches = allQuestions.filter((q) => highYieldSet.has(q.topic.toLowerCase()));
-      const remaining = allQuestions.filter((q) => !highYieldSet.has(q.topic.toLowerCase()));
+      const highMatches = allQuestions.filter((q) =>
+        highYieldSet.has(q.topic.toLowerCase())
+      );
+      const remaining = allQuestions.filter(
+        (q) => !highYieldSet.has(q.topic.toLowerCase())
+      );
       contextQuestions = [...highMatches, ...remaining].slice(0, 25);
     } else {
       contextQuestions = allQuestions.slice(0, 25);
@@ -124,22 +141,59 @@ export async function POST(request) {
       highYieldTopics,
     });
 
-    return NextResponse.json({
-      quiz: {
-        courseId: String(course._id),
-        courseCode: course.code,
-        courseTitle: course.title,
-        focusMode,
-        specificTopic: specificTopic || null,
-        weakTopicsTargeted: focusMode === "weak-topics" ? weakTopics : [],
-        questions: generatedQuestions,
-      },
-      aiQuota: {
-        used: quota.used,
-        limit: quota.limit,
-        remaining: quota.remaining,
-      },
+    const maxTotalScore = generatedQuestions.reduce(
+      (sum, q) => sum + Number(q.maxScore || (q.type === "MCQ" ? 2 : 5)),
+      0
+    );
+
+    // Save generated quiz in MongoDB so /dashboard/quizzes/[quizId] can load & grade it
+    const savedQuiz = await QuizAttempt.create({
+      userId: user.id,
+      courseId: course._id,
+      focusMode,
+      specificTopic,
+      status: "in_progress",
+      questions: generatedQuestions.map((q) => ({
+        questionText: q.questionText,
+        topic: q.topic,
+        type: q.type,
+        options: q.options || [],
+        correctAnswer: q.correctAnswer,
+        userAnswer: "",
+        isCorrect: false,
+        score: 0,
+        maxScore: q.maxScore,
+        explanation: q.explanation || "",
+      })),
+      totalScore: 0,
+      maxTotalScore,
+      scorePercentage: 0,
+      userFeedback: null,
     });
+
+    const quizId = String(savedQuiz._id);
+
+    return NextResponse.json(
+      {
+        quizId,
+        quiz: {
+          id: quizId,
+          courseId: String(course._id),
+          courseCode: course.code,
+          courseTitle: course.title,
+          focusMode,
+          specificTopic: specificTopic || null,
+          weakTopicsTargeted: focusMode === "weak-topics" ? weakTopics : [],
+          questions: generatedQuestions,
+        },
+        aiQuota: {
+          used: quota.used,
+          limit: quota.limit,
+          remaining: quota.remaining,
+        },
+      },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("[POST /api/quizzes/generate]", error?.message);
     return NextResponse.json(

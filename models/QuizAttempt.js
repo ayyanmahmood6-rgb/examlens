@@ -34,6 +34,17 @@ const QuizAttemptSchema = new mongoose.Schema({
     enum: ["high-yield", "weak-topics", "general"],
     default: "general",
   },
+  specificTopic: {
+    type: String,
+    default: "",
+    trim: true,
+  },
+  status: {
+    type: String,
+    enum: ["in_progress", "graded"],
+    default: "graded",
+    index: true,
+  },
   questions: {
     type: [QuizQuestionItemSchema],
     default: [],

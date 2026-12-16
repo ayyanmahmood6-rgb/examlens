@@ -33,6 +33,20 @@ export async function POST(request) {
       );
     }
 
+    if (userDoc.isActive === false) {
+      return NextResponse.json(
+        { error: "This account has been suspended. Please contact support." },
+        { status: 403 }
+      );
+    }
+
+    if (!userDoc.passwordHash) {
+      return NextResponse.json(
+        { error: "This account uses Google Sign-In. Please click Continue with Google." },
+        { status: 401 }
+      );
+    }
+
     const valid = await verifyPassword(password, userDoc.passwordHash);
     if (!valid) {
       return NextResponse.json(

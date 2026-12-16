@@ -41,7 +41,9 @@ export async function GET() {
         { $sort: { count: -1, totalMarks: -1 } },
         { $limit: 12 },
       ]),
-      QuizAttempt.find({ userId: user.id }).sort({ createdAt: -1 }).lean(),
+      QuizAttempt.find({ userId: user.id, status: { $ne: "in_progress" } })
+        .sort({ createdAt: -1 })
+        .lean(),
     ]);
 
     const courseMap = new Map(

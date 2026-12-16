@@ -29,12 +29,12 @@ export async function GET(request) {
         .limit(limit)
         .lean(),
       Paper.countDocuments({ userId: user.id }),
-      QuizAttempt.find({ userId: user.id })
+      QuizAttempt.find({ userId: user.id, status: { $ne: "in_progress" } })
         .sort({ createdAt: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .lean(),
-      QuizAttempt.countDocuments({ userId: user.id }),
+      QuizAttempt.countDocuments({ userId: user.id, status: { $ne: "in_progress" } }),
     ]);
 
     const courseMap = new Map(

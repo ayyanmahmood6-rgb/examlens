@@ -24,6 +24,7 @@ import {
 import TopicChart from "@/components/TopicChart";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import EmptyState from "@/components/EmptyState";
+import MathText from "@/components/MathText";
 import { useUser } from "@/components/UserContext";
 
 const MAX_SIZE_BYTES = 5 * 1024 * 1024;
@@ -94,6 +95,11 @@ export default function CourseDetailPage() {
   const [editSemester, setEditSemester] = useState("");
   const [savingEdit, setSavingEdit] = useState(false);
   const [editError, setEditError] = useState("");
+
+  // Quick Practice Quiz generator state
+  const [quizTopic, setQuizTopic] = useState("all");
+  const [generatingQuiz, setGeneratingQuiz] = useState(false);
+  const [quizGenError, setQuizGenError] = useState("");
 
   const loadCourse = useCallback(async () => {
     if (!courseId) return;
@@ -279,6 +285,36 @@ export default function CourseDetailPage() {
     setActiveSearch(searchInput.trim());
   }
 
+  async function handleQuickGenerateQuiz() {
+    if (!courseId || !courseData?.summary?.questionCount) return;
+    setGeneratingQuiz(true);
+    setQuizGenError("");
+    try {
+      const res = await fetch("/api/quizzes/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          courseId: String(courseId),
+          topic: quizTopic === "all" ? "" : quizTopic,
+          focusMode: "high-yield",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data.aiQuota) {
+        updateAiQuota(data.aiQuota);
+      }
+      if (!res.ok || !data.quizId) {
+        setQuizGenError(data.error || "Unable to generate practice quiz right now.");
+        setGeneratingQuiz(false);
+        return;
+      }
+      router.push(`/dashboard/quizzes/${data.quizId}`);
+    } catch {
+      setQuizGenError("Network error while generating practice quiz. Please try again.");
+      setGeneratingQuiz(false);
+    }
+  }
+
   if (loading) {
     return <LoadingSpinner fullScreen label="Loading course analytics..." />;
   }
@@ -346,28 +382,8 @@ export default function CourseDetailPage() {
           </h2>
         </div>
 
-        {/* Quiz Action Buttons */}
+        {/* Quiz Action Bar */}
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <Link
-            href={
-              hasQuestions
-                ? `/dashboard/courses/${course.id}/quiz?mode=high-yield`
-                : "#"
-            }
-            aria-disabled={!hasQuestions}
-            onClick={(e) => {
-              if (!hasQuestions) e.preventDefault();
-            }}
-            className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
-              hasQuestions
-                ? "bg-[#4F46E5] text-white hover:bg-[#4338CA] shadow-sm"
-                : "cursor-not-allowed bg-[#E2E8F0] text-[#94A3B8]"
-            }`}
-          >
-            <Sparkles className="h-4 w-4" />
-            <span>Generate High-Yield Quiz</span>
-          </Link>
-
           <Link
             href={
               hasQuestions
@@ -394,6 +410,68 @@ export default function CourseDetailPage() {
           </Link>
         </div>
       </div>
+
+      {/* Prominent Practice Quiz Generator Bar */}
+      <section className="rounded-xl border border-[#C7D2FE] bg-gradient-to-r from-[#EEF2FF] via-white to-[#F8FAFC] p-5 shadow-card">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#4F46E5]">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>AI Practice Exam Generator</span>
+            </div>
+            <h3 className="mt-1 text-base font-bold text-[#0F172A]">
+              Generate a 5-Question Exam-Style Practice Quiz
+            </h3>
+            <p className="mt-0.5 text-xs text-[#475569]">
+              Grounded in your extracted past papers with MCQs, subjective problems,
+              KaTeX math rendering, and step-by-step Gemini grading.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <select
+              aria-label="Select quiz topic"
+              value={quizTopic}
+              onChange={(e) => setQuizTopic(e.target.value)}
+              disabled={!hasQuestions || generatingQuiz}
+              className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm font-medium text-[#0F172A] focus:border-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/20 disabled:opacity-50"
+            >
+              <option value="all">All Topics (High-Yield Mix)</option>
+              {(topics || []).map((t) => (
+                <option key={t.topic} value={t.topic}>
+                  {t.topic} ({t.count} Qs)
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              onClick={handleQuickGenerateQuiz}
+              disabled={!hasQuestions || generatingQuiz}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#4F46E5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {generatingQuiz ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Generating Quiz...</span>
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-4 w-4" />
+                  <span>✨ Generate Practice Quiz (1 AI Credit)</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {quizGenError && (
+          <div className="mt-3 flex items-start gap-2 rounded-lg border border-[#FECDD3] bg-[#FFF1F2] p-3 text-xs text-[#BE123C]">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+            <span>{quizGenError}</span>
+          </div>
+        )}
+      </section>
 
       {/* Course KPI Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -742,9 +820,9 @@ export default function CourseDetailPage() {
                     <span>Year: {q.examYear}</span>
                   </div>
                 </div>
-                <p className="text-sm leading-relaxed text-[#0F172A] whitespace-pre-line">
-                  {q.text}
-                </p>
+                <div className="text-sm leading-relaxed text-[#0F172A] whitespace-pre-line">
+                  <MathText text={q.text} />
+                </div>
               </div>
             ))}
 

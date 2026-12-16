@@ -6,6 +6,7 @@ import {
   signSessionToken,
   setSessionCookie,
   serializeUser,
+  isAdminEmail,
 } from "@/lib/auth";
 import { registerSchema, formatZodError } from "@/lib/validators";
 
@@ -39,6 +40,9 @@ export async function POST(request) {
       name,
       email,
       passwordHash,
+      provider: "credentials",
+      role: isAdminEmail(email) ? "admin" : "student",
+      isActive: true,
       targetProgram,
       dailyAiCount: 0,
       lastAiReset: new Date(),
@@ -48,6 +52,7 @@ export async function POST(request) {
       userId: userDoc._id,
       email: userDoc.email,
       name: userDoc.name,
+      role: userDoc.role,
     });
     await setSessionCookie(token);
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import FivePetalAsterisk from "@/components/landing/FivePetalAsterisk";
 import WebGLHand from "@/components/landing/WebGLHand";
 import HeroAnalyticsCards from "@/components/landing/HeroAnalyticsCards";
+import PwaInstallButton from "@/components/PwaInstallButton";
 
 const CIRCUIT_PATHS = [
   "M 0 262 L 124 262 Q 140 262 140 278 L 140 428 Q 140 444 156 444 L 296 444",
@@ -315,6 +316,7 @@ export default function HeroSection() {
         </div>
 
         <div className="el-nav-right">
+          <PwaInstallButton variant="landing" />
           <Link href="/login" className="el-btn-square el-btn-nav el-btn-maroon">
             Log in
           </Link>
@@ -373,7 +375,7 @@ export default function HeroSection() {
               Get started
             </Link>
             <Link
-              href="/dashboard"
+              href="/login"
               className="el-btn-square el-btn-cta el-btn-white"
             >
               Request demo

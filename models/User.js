@@ -17,7 +17,26 @@ const UserSchema = new mongoose.Schema({
   },
   passwordHash: {
     type: String,
-    required: true,
+    default: "",
+  },
+  image: {
+    type: String,
+    default: "",
+  },
+  provider: {
+    type: String,
+    enum: ["credentials", "google"],
+    default: "credentials",
+  },
+  role: {
+    type: String,
+    enum: ["student", "admin"],
+    default: "student",
+    index: true,
+  },
+  isActive: {
+    type: Boolean,
+    default: true,
   },
   targetProgram: {
     type: String,

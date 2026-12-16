@@ -46,7 +46,11 @@ export async function GET(_request, context) {
         },
         { $sort: { count: -1, totalMarks: -1 } },
       ]),
-      QuizAttempt.find({ userId: user.id, courseId: id })
+      QuizAttempt.find({
+        userId: user.id,
+        courseId: id,
+        status: { $ne: "in_progress" },
+      })
         .sort({ createdAt: -1 })
         .lean(),
       Question.countDocuments({ userId: user.id, courseId: id }),

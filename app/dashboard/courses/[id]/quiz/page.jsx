@@ -18,6 +18,7 @@ import {
   Layers,
 } from "lucide-react";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import MathText from "@/components/MathText";
 import { useUser } from "@/components/UserContext";
 
 const FOCUS_MODES = [
@@ -370,9 +371,9 @@ function QuizExperience() {
                   </span>
                 </div>
 
-                <p className="text-sm font-semibold leading-relaxed text-[#0F172A]">
-                  {item.questionText}
-                </p>
+                <div className="text-sm font-semibold leading-relaxed text-[#0F172A]">
+                  <MathText text={item.questionText} />
+                </div>
 
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
@@ -390,9 +391,9 @@ function QuizExperience() {
                     <p className="text-[11px] font-semibold uppercase tracking-wide text-[#006C49] mb-1">
                       Correct / Model Answer
                     </p>
-                    <p className="text-sm text-[#0F172A] whitespace-pre-line">
-                      {item.correctAnswer}
-                    </p>
+                    <div className="text-sm text-[#0F172A] whitespace-pre-line">
+                      <MathText text={item.correctAnswer} />
+                    </div>
                   </div>
                 </div>
 
@@ -400,9 +401,9 @@ function QuizExperience() {
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4F46E5] mb-1">
                     AI Marking Explanation
                   </p>
-                  <p className="text-sm leading-relaxed text-[#334155]">
-                    {item.explanation}
-                  </p>
+                  <div className="text-sm leading-relaxed text-[#334155]">
+                    <MathText text={item.explanation} />
+                  </div>
                 </div>
               </div>
             ))}
@@ -477,9 +478,9 @@ function QuizExperience() {
                   </span>
                 </div>
 
-                <p className="text-sm font-semibold leading-relaxed text-[#0F172A] sm:text-base">
-                  {q.questionText}
-                </p>
+                <div className="text-sm font-semibold leading-relaxed text-[#0F172A] sm:text-base">
+                  <MathText text={q.questionText} />
+                </div>
 
                 {q.type === "MCQ" ? (
                   <div className="space-y-2.5" role="radiogroup">
@@ -507,7 +508,9 @@ function QuizExperience() {
                           <span className="font-mono text-xs font-bold text-[#4F46E5] mt-0.5">
                             {letter}.
                           </span>
-                          <span className="flex-1 leading-relaxed">{opt}</span>
+                          <span className="flex-1 leading-relaxed">
+                            <MathText text={opt} />
+                          </span>
                         </label>
                       );
                     })}
