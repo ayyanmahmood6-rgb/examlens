@@ -1,19 +1,20 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import FivePetalAsterisk from "@/components/landing/FivePetalAsterisk";
 
-const BEFORE_TILES = ["Ostrel"];
+const BEFORE_TILES = ["ExamLens"];
 const AFTER_TILES =
-  "helps finance managers eliminate manual work, gain real-time visibility into financial performance, and make faster, data-driven decisions through intelligent AI automation.".split(
+  "helps students turn past papers into actionable insights, track topic frequency, and prepare faster with AI-powered quizzes and analytics.".split(
     " "
   );
 const TOTAL_WORDS = BEFORE_TILES.length + AFTER_TILES.length;
 
 const STATS = [
-  { prefix: "", target: 500, suffix: "+", label: "Companies Optimizing" },
-  { prefix: "", target: 80, suffix: "%", label: "Faster Financial Reporting" },
-  { prefix: "$", target: 20, suffix: "B+", label: "Financial Data Processed" },
+  { prefix: "", target: 500, suffix: "+", label: "Past Papers Analyzed" },
+  { prefix: "", target: 85, suffix: "%", label: "Faster Topic Discovery" },
+  { prefix: "", target: 10, suffix: "K+", label: "KaTeX Practice Questions" },
 ];
 
 function clamp(val, min, max) {
@@ -156,7 +157,7 @@ export default function AboutSection() {
       const rect = panelEl.getBoundingClientRect();
       if (rect.width <= 0) return;
       const ratio = clamp((e.clientX - rect.left) / rect.width, 0, 1);
-      targetPct = 20 + ratio * 60; // 20%–80%
+      targetPct = 20 + ratio * 60;
       if (!rafId) {
         rafId = window.requestAnimationFrame(animate);
       }
@@ -170,14 +171,14 @@ export default function AboutSection() {
   }, [reducedMotion]);
 
   return (
-    <section id="about" className="el-about" aria-label="About us">
-      {/* ABOUT US Pill */}
+    <section id="about" className="el-about" aria-label="About ExamLens">
+      {/* ABOUT EXAMLENS Pill */}
       <div className="el-about-pill">
         <FivePetalAsterisk
           style={{ width: "calc(1.25 * var(--u))", height: "calc(1.25 * var(--u))" }}
           color="#efe6d8"
         />
-        <span>ABOUT US</span>
+        <span>ABOUT EXAMLENS</span>
       </div>
 
       {/* Scroll-Driven Statement with Overlapping 3-Tile Icon */}
@@ -193,7 +194,7 @@ export default function AboutSection() {
         <span
           className="el-trio-tiles"
           aria-hidden="true"
-          title="ostrel."
+          title="ExamLens AI"
         >
           <span className="el-trio-tile el-trio-tile-1">
             <FivePetalAsterisk
@@ -245,10 +246,32 @@ export default function AboutSection() {
       </div>
 
       {/* Full-Width Metallic Bronze Panel */}
-      <div ref={bronzeRef} className="el-bronze-panel" aria-hidden="true">
-        <div ref={streakRef} className="el-bronze-streak" />
-        <div className="el-bronze-vignette" />
-      </div>
+      <footer ref={bronzeRef} className="el-bronze-panel">
+        <div ref={streakRef} className="el-bronze-streak" aria-hidden="true" />
+        <div className="el-bronze-vignette" aria-hidden="true" />
+
+        <div className="el-bronze-footer">
+          <div className="el-bronze-brand">
+            <FivePetalAsterisk
+              style={{ width: "calc(1.6 * var(--u))", height: "calc(1.6 * var(--u))" }}
+              color="#efe6d8"
+            />
+            <span>ExamLens AI</span>
+          </div>
+
+          <div className="el-bronze-links">
+            <Link href="/login" className="el-bronze-link">
+              Sign in
+            </Link>
+            <Link href="/register" className="el-bronze-link">
+              Get started
+            </Link>
+            <Link href="/dashboard" className="el-bronze-link">
+              Dashboard
+            </Link>
+          </div>
+        </div>
+      </footer>
     </section>
   );
 }

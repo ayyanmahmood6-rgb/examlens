@@ -5,7 +5,7 @@ import AboutSection from "@/components/landing/AboutSection";
 
 export default function LandingPage() {
   return (
-    <main className="ostrel-root">
+    <main className="examlens-landing-root">
       <HeroSection />
       <AboutSection />
     </main>

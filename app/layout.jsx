@@ -36,9 +36,9 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "ExamLens — AI Past-Paper Analyzer & Exam Prep",
+  title: "ExamLens — AI-Powered Past Papers & Quizzes",
   description:
-    "Upload university past papers, uncover high-yield exam topic weightages, and drill weak topics with AI-generated, professor-grade practice quizzes.",
+    "Organize past examination papers, analyze high-yield topics, and practice with interactive KaTeX quizzes—all in one place.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

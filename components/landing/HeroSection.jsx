@@ -38,10 +38,10 @@ const MICRO_CHIPS = [
 ];
 
 const MENU_ITEMS = [
-  { label: "Product", num: "01", href: "#about" },
-  { label: "Automation", num: "02", href: "#analytics" },
-  { label: "Pricing", num: "03", href: "#stats" },
-  { label: "Customers", num: "04", href: "/dashboard" },
+  { label: "Features", num: "01", href: "#about" },
+  { label: "Topic Analytics", num: "02", href: "#analytics" },
+  { label: "Practice Quizzes", num: "03", href: "#stats" },
+  { label: "Dashboard", num: "04", href: "/dashboard" },
 ];
 
 export default function HeroSection() {
@@ -95,12 +95,12 @@ export default function HeroSection() {
     let lastMoveTs = 0;
     let pointerInside = false;
 
-    let rawPx = 0; // -0.5..0.5
+    let rawPx = 0;
     let rawPy = 0;
     let curPx = 0;
     let curPy = 0;
 
-    let handX = 0.5; // 0..1
+    let handX = 0.5;
     let handY = 0.5;
 
     const onPointerMove = (e) => {
@@ -175,8 +175,8 @@ export default function HeroSection() {
         if (asteriskRef.current) {
           const ax = -curPx * 1.9 * 1.6;
           const ay = -curPy * 1.9 * 1.2;
-          const rotY = curPx * 34; // ±17°
-          const rotX = -curPy * 30; // ±15°
+          const rotY = curPx * 34;
+          const rotX = -curPy * 30;
           asteriskRef.current.style.transform = `translate3d(calc(${ax.toFixed(3)} * var(--u)), calc(${ay.toFixed(3)} * var(--u)), calc(2 * var(--u))) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
         }
       }
@@ -204,8 +204,8 @@ export default function HeroSection() {
   }, [reducedMotion]);
 
   return (
-    <section ref={heroRef} className="el-hero" aria-label="ostrel. Hero">
-      {/* Layer 1: Wire Layer (depth -0.35) */}
+    <section ref={heroRef} className="el-hero" aria-label="ExamLens AI Hero">
+      {/* Layer 1: Circuit Wire Layer (depth -0.35) */}
       <div ref={wireRef} className="el-wire-layer" aria-hidden="true">
         <svg
           className="el-wire-svg"
@@ -239,7 +239,7 @@ export default function HeroSection() {
         </svg>
       </div>
 
-      {/* Layer 2: Chip Layer (depth 0.7) */}
+      {/* Layer 2: Micro-Chip Layer (depth 0.7) */}
       <div ref={chipsRef} className="el-chips-layer" aria-hidden="true">
         {MICRO_CHIPS.map((chip, idx) => (
           <div
@@ -282,7 +282,7 @@ export default function HeroSection() {
                   color="#ffffff"
                 />
               </span>
-              <span className="el-brand-wordmark">ostrel.</span>
+              <span className="el-brand-wordmark">ExamLens</span>
             </Link>
 
             <button
@@ -318,10 +318,10 @@ export default function HeroSection() {
         <div className="el-nav-right">
           <PwaInstallButton variant="landing" />
           <Link href="/login" className="el-btn-square el-btn-nav el-btn-maroon">
-            Log in
+            Sign in
           </Link>
           <Link href="/register" className="el-btn-square el-btn-nav el-btn-white">
-            Sign up
+            Get started
           </Link>
         </div>
       </header>
@@ -330,11 +330,10 @@ export default function HeroSection() {
       <div className="el-headline-wrap">
         <div ref={headlineRef} className="el-headline-inner">
           <div className="el-powered-by">
-            <span>Backed by</span>
             <span className="el-orange-tile" aria-hidden="true">
-              F
+              AI
             </span>
-            <span>Fernhollow</span>
+            <span>AI-Powered Exam Prep for University Students</span>
           </div>
 
           <h1 className="el-h1">
@@ -349,22 +348,22 @@ export default function HeroSection() {
                   className="el-word-slide el-h1-taupe"
                   style={{ "--wdelay": "0.08s" }}
                 >
-                  Financial
+                  Exam
                 </span>
               </span>
             </span>
             <span className="el-h1-line">
               <span className="el-word-mask">
                 <span className="el-word-slide" style={{ "--wdelay": "0.16s" }}>
-                  Management
+                  Preparation
                 </span>
               </span>
             </span>
           </h1>
 
           <p className="el-subcopy">
-            Gain complete and confident control over each of your valuable assets
-            with ease.
+            Organize past examination papers, analyze high-yield topics, and
+            practice with interactive KaTeX quizzes—all in one place.
           </p>
 
           <div className="el-cta-row">
@@ -378,29 +377,28 @@ export default function HeroSection() {
               href="/login"
               className="el-btn-square el-btn-cta el-btn-white"
             >
-              Request demo
+              Sign in
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Layer 6: The Hand (3D WebGL Centrepiece with CORS Fallback) */}
+      {/* Layer 6: Interactive 3D WebGL Hand */}
       <WebGLHand ref={handRef} reducedMotion={reducedMotion} />
 
       {/* Layer 7: Info Block (bottom-left, depth 0.45) */}
       <div ref={infoRef} className="el-info-block">
-        <span className="el-info-tag el-mono">✻ /Info/</span>
+        <span className="el-info-tag el-mono">✻ /ExamLens AI/</span>
         <p className="el-info-para">
-          Ostrel helps finance managers automate manual work, gain real-time
-          visibility into financial{" "}
+          ExamLens helps students turn past papers into actionable insights,{" "}
           <span className="el-info-dimmed">
-            performance, and make faster, data-driven decisions with intelligent
-            AI-powered automation.
+            track topic frequency, and prepare faster with AI-powered quizzes
+            and analytics.
           </span>
         </p>
       </div>
 
-      {/* Layer 8: Finance Cards (bottom-right, z-index above hand) */}
+      {/* Layer 8: ExamLens Analytics Cards (bottom-right, z-index above hand) */}
       <HeroAnalyticsCards ref={cardsRef} />
     </section>
   );
