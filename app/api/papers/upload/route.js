@@ -7,6 +7,7 @@ import { paperUploadMetaSchema, formatZodError } from "@/lib/validators";
 import Course from "@/models/Course";
 import Paper from "@/models/Paper";
 import Question from "@/models/Question";
+import User from "@/models/User";
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
 const ALLOWED_MIME_TYPES = new Set([
@@ -165,7 +166,7 @@ export async function POST(request) {
       { status: 201 }
     );
   } catch (error) {
-    console.error("[POST /api/papers/upload]", error?.message);
+    console.error("[POST /api/papers/upload]", error);
 
     if (paperDoc) {
       try {
@@ -176,10 +177,16 @@ export async function POST(request) {
       }
     }
 
+    if (user?.id) {
+      try {
+        await User.updateOne({ _id: user.id, dailyAiCount: { $gt: 0 } }, { $inc: { dailyAiCount: -1 } });
+      } catch {}
+    }
     return NextResponse.json(
       {
         error:
           "Failed to analyze the uploaded past paper. Please ensure the file is readable and try again.",
+        debugError: error?.message || error?.status || error?.code || "ANALYSIS_FAILED",
       },
       { status: 500 }
     );
