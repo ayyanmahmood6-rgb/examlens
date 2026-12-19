@@ -219,7 +219,7 @@ export default function CourseDetailPage() {
       }
 
       if (!res.ok) {
-        setUploadError(data.error || "Failed to upload and analyze past paper.");
+        setUploadError([data.error || "Failed to upload and analyze past paper.", data.errorName, data.debugError].filter(Boolean).join(" — "));
         return;
       }
 
