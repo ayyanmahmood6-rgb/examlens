@@ -9,6 +9,8 @@ import Paper from "@/models/Paper";
 import Question from "@/models/Question";
 import User from "@/models/User";
 
+export const maxDuration = 60;
+
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
 const ALLOWED_MIME_TYPES = new Set([
   "application/pdf",
