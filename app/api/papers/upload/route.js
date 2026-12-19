@@ -186,7 +186,7 @@ export async function POST(request) {
       {
         error:
           "Failed to analyze the uploaded past paper. Please ensure the file is readable and try again.",
-        debugError: error?.message || error?.status || error?.code || "ANALYSIS_FAILED",
+        debugError: error?.message || String(error), errorName: error?.name || "Error",
       },
       { status: 500 }
     );
